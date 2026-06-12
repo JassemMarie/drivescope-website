@@ -59,7 +59,7 @@ drivescope-website\
 - [ ] **Step 1: Verify toolchain.** Run: `node --version; npm --version; git --version; gh --version` — expect Node v24.x, npm 11.x, git 2.x, gh 2.x. If `gh` is missing, note it; it is first needed in Task 8 (install then via `winget install --id GitHub.cli`).
 - [ ] **Step 2: Locate Edge.** Run: `$edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"; if (-not (Test-Path $edge)) { $edge = "C:\Program Files\Microsoft\Edge\Application\msedge.exe" }; Test-Path $edge` — expect True. Record the working path; every later task re-derives it the same way.
 - [ ] **Step 3: Check gh auth.** Run: `gh auth status` — expect either logged-in (fine) or not (fine for now; Task 8 handles it). Do not block.
-- [ ] **Step 4: Append to `.gitignore`:** add lines `qa/` and `*.report.html`. Verify file now has `.superpowers/`, `*.exe`, `node_modules/`, `Thumbs.db`, `qa/`, `*.report.html`.
+- [ ] **Step 4: Append to `.gitignore`:** add lines `qa/` and `*.report.html`. Also create the QA dir now: `New-Item -ItemType Directory -Force qa | Out-Null` (nothing later creates it implicitly). Verify file now has `.superpowers/`, `*.exe`, `node_modules/`, `Thumbs.db`, `qa/`, `*.report.html`.
 - [ ] **Step 5: Commit** — message: `chore: ignore QA artifacts`
 
 ### Task 1: Scaffold and font
@@ -348,7 +348,7 @@ The complete file. Copy is final (from spec §3/§5) — do not improvise new cl
 </html>
 ```
 
-- [ ] **Step 2: Serve and screenshot.** Start `npx -y http-server -p 8080 -c-1 .` in the background, then capture `qa\t4-unstyled.png` at 1440x3400 with headless Edge (harness command). View it — expect unstyled but complete content, all seven images rendering (broken-image icons mean a path typo; fix before continuing).
+- [ ] **Step 2: Serve and screenshot.** Start `npx -y http-server -p 8080 -c-1 .` in the background, then capture `qa\t4-unstyled.png` at 1440x3400 with headless Edge (harness command). View it — expect unstyled but complete content, all five images rendering (broken-image icons mean a path typo; fix before continuing).
 - [ ] **Step 3: Commit** — message: `feat: complete page markup with final copy`
 
 ### Task 5: Stylesheet — `styles.css`
@@ -784,7 +784,7 @@ if (reduce || !('IntersectionObserver' in window)) {
 
 **Files:** Modify: `index.html` (CANONICAL_URL substitution)
 
-- [ ] **Step 1: Enable Pages from main / root:** `gh api -X POST "repos/$owner/drivescope-website/pages" -f "source[branch]=main" -f "source[path]=/"` — a 409 means already enabled (fine). Live URL: `https://$owner.github.io/drivescope-website`.
+- [ ] **Step 1: Enable Pages from main / root:** `gh api -X POST "repos/$owner/drivescope-website/pages" -f "source[branch]=main" -f "source[path]=/"` — a 409 means already enabled (fine). Re-derive `$owner = gh api user --jq .login` in every new shell first - variables do not persist between tool calls. Live URL: `https://$owner.github.io/drivescope-website`.
 - [ ] **Step 2: Set absolute canonical/OG URLs now** (spec §11): replace every `CANONICAL_URL` in `index.html` with `https://$owner.github.io/drivescope-website` (no trailing slash — the markup already appends `/`). Commit + push — message: `feat: set canonical and OG URLs to the Pages address`. When the custom domain is connected later, these get swapped once more.
 - [ ] **Step 3: Wait for the build.** Poll `gh api "repos/$owner/drivescope-website/pages" --jq .status` every ~30 s until `built` (first build can take a few minutes).
 - [ ] **Step 4: Live end-to-end check.** `Invoke-WebRequest "https://$owner.github.io/drivescope-website/" -UseBasicParsing | Select-Object StatusCode` → 200. Headless-Edge screenshot the LIVE URL → `qa\live-1440.png`, view it — identical to local. HEAD both download links from the live page markup once more.
@@ -798,7 +798,7 @@ if (reduce || !('IntersectionObserver' in window)) {
 - [ ] **Step 1: `README.md`** (3-6 lines): what the repo is, the live URL, how downloads are hosted (Releases), how to regenerate images (`node scripts/optimize-images.mjs`).
 - [ ] **Step 2: `docs\connect-domain.md`:** step-by-step for Jassem: buy domain (Namecheap/Cloudflare, ~$10-20/yr) → in repo Settings -> Pages set custom domain (creates CNAME file) → at the registrar add 4 apex A records (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) plus `www` CNAME to `<owner>.github.io` (or, on Cloudflare, a single flattened CNAME on the apex) → wait for DNS + check "Enforce HTTPS" → swap the canonical/OG URLs in index.html to the new domain, commit, push.
 - [ ] **Step 3: Final commit + push** — message: `docs: README and domain connection guide`
-- [ ] **Step 4: Report to Jassem:** live URL, download links, Lighthouse scores, SmartScreen reminder, domain next-step pointer.
+- [ ] **Step 4: Report to Jassem:** live URL, download links, Lighthouse scores, SmartScreen reminder, domain next-step pointer. Ask him for the three human checks: a reduced-motion pass (Settings -> Accessibility -> Visual effects -> Animation effects off, then reload), a keyboard-only tab-through, and a quick look on his widest monitor.
 
 ---
 
