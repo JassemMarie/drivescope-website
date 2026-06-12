@@ -4,6 +4,7 @@
   "type": "module",
   "devDependencies": {
     "png-to-ico": "^2.1.8",
+    "puppeteer-core": "^25.1.0",
     "sharp": "^0.33.5"
   }
 }
