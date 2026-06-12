@@ -2,3 +2,5 @@
 *.exe
 node_modules/
 Thumbs.db
+qa/
+*.report.html
