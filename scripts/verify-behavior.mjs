@@ -1,6 +1,6 @@
 import puppeteer from 'puppeteer-core';
 
-const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const EDGE = process.argv[3] ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const URL = process.argv[2] ?? 'http://localhost:8080';
 
 const browser = await puppeteer.launch({ executablePath: EDGE, headless: 'new' });
@@ -39,7 +39,7 @@ await page.evaluate(async () => {
     const step = () => {
       y += 600;
       scrollTo(0, y);
-      if (y < document.body.scrollHeight + 600) setTimeout(step, 120);
+      if (y < document.body.scrollHeight) setTimeout(step, 120);
       else resolve();
     };
     step();
