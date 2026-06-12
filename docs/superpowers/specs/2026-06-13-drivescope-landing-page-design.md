@@ -85,12 +85,12 @@ drivescope-website\
 
 Existing: `assets\intro-hero.png` (launch-intro aesthetic reference / possible about-the-maker touch), `assets\dashboard.png` (full app window).
 
-Required from Jassem (any time before assembly), saved into `assets\`: `treemap.png` (hero — most important), `folders.png` (populated tree), `top-files.png`, `by-type.png`, `cleanup.png`, optional `info-panel.png`. Capture: Alt+PrtScn (active window, native resolution) or Snipping Tool → Window mode; keep the app window the same size for every shot; dark theme; a scanned C: drive showing real data is ideal.
+Required from Jassem (any time before assembly), saved into `assets\`: `treemap.png` (hero — most important), `folders.png` (populated tree), `top-files.png`, `by-type.png`, `cleanup.png`, optional `info-panel.png` (if not supplied, the Knowledge base row falls back to a styled text-only treatment or a crop of `dashboard.png`). Capture: Alt+PrtScn (active window, native resolution) or Snipping Tool → Window mode; keep the app window the same size for every shot; dark theme; a scanned C: drive showing real data is ideal.
 
 ## 8. Distribution and launch
 
 1. Site repo: `git init` in `drivescope-website` (separate from the app repo). `.gitignore`: `.superpowers/`, `*.exe`, `node_modules/`, `Thumbs.db`. The two ~91 MB exes are never committed.
-2. GitHub: create repo under Jassem's account; push site; create Release `v0.1.0`; upload `DriveScope Setup 0.1.0.exe` (installer) and `DriveScope 0.1.0.exe` (portable) from `..\drivescope\dist\`; wire both buttons to the release's direct asset URLs (click → file downloads immediately; no GitHub UI involved).
+2. GitHub: create repo under Jassem's account; push site; create Release `v0.1.0`; upload `DriveScope Setup 0.1.0.exe` (installer) and `DriveScope 0.1.0.exe` (portable) from `..\drivescope\dist\`; wire both buttons to the actual post-upload direct asset URLs copied from the release — GitHub rewrites spaces in asset filenames (e.g. DriveScope.Setup.0.1.0.exe), so never construct URLs from local filenames (click → file downloads immediately; no GitHub UI involved).
 3. Compute SHA-256 of both exes (`Get-FileHash`) and print them in the download section.
 4. GitHub Pages serves the repo; custom domain added on top (CNAME file + two DNS records at the registrar; GitHub provisions HTTPS automatically). Until the domain is bought, the page is fully functional at `<username>.github.io/<repo>`.
 5. SmartScreen: builds are unsigned; the download section carries the one-line honesty note (§3.5). Real code-signing certificate is a future, out-of-scope improvement.
@@ -112,5 +112,5 @@ Multiple pages/routes; blog/docs/changelog; analytics or any tracking; newslette
 
 ## 11. Deferred decisions (non-blocking, resolved at launch)
 
-- **Exact domain name** — Jassem picks/buys at launch (~$10–20/yr). Build uses relative URLs throughout; canonical/OG URLs are set when the domain exists. Resolution path: registrar walkthrough + 2 DNS records + CNAME file.
+- **Exact domain name** — Jassem picks/buys at launch (~$10–20/yr). Build uses relative URLs for internal assets; canonical/OG URLs must be absolute for social scrapers, so they point at the `<username>.github.io/<repo>` address until the domain exists, then swap. Resolution path: registrar walkthrough + 2 DNS records + CNAME file.
 - **Favicon source** — extract the icon embedded in `..\drivescope\dist\DriveScope 0.1.0.exe`; if the largest embedded size is too small/soft, fall back to a designed "D" lens mark in accent blue on `#16181d`. Either way the site ships with `favicon.ico` + `icon.svg`.
