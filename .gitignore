@@ -1,0 +1,4 @@
+﻿.superpowers/
+*.exe
+node_modules/
+Thumbs.db
